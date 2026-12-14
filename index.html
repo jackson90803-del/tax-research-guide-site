@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tax research guide 2026</title>
+<meta name="claude:search" content="A private federal tax research website for the 2026 tax year, built like a professional tax research service: a collapsible contents tree, full-text search with filters, and every citation opening the exact official Code, regulation or IRS wording in a side panel. It covers individual, entity, procedure, payroll, estate and gift, M&amp;A, international, exempt organization and excise tax, plus five state chapters, a quick sheet, tax calendar and what's new page. Deep green and white, with bookmarks and recent history.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1412);--ink:light-dark(#14201c,#e6eee9);--mut:light-dark(#52625b,#9db0a7);
+--line:light-dark(#dde5e1,#25322d);--soft:light-dark(#f2f6f3,#141d1a);--panel:light-dark(#fafcfa,#111916);
+--link:light-dark(#006a52,#8cd8b4);--green:#00463c;--green2:#0b5a4d;--lime:#e6f5c8;--coral:#ff6f59;
+--okc:light-dark(#0b6b3a,#8fe0b0);--warnc:light-dark(#9a3412,#ffb4a6);--hit:light-dark(#fff3b0,#5a4a00);
+--hdr:56px;--sub:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hdr) + 16px);font-size:clamp(16px,.28vw + 12.5px,19px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.15;margin:1.4em 0 .5em}
+a{color:var(--link)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #7cc4a8;outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;height:var(--hdr);background:var(--green);color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px}
+.top a{color:#fff;text-decoration:none}
+.brand{font:700 18px/1 "Inter Tight",sans-serif;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand b{background:var(--lime);color:var(--green);border-radius:6px;padding:4px 6px;font-size:13px}
+.ibtn:disabled{opacity:.35;cursor:default}
+.fl{margin:2px 0 6px;line-height:1.5}.fl b{margin-right:4px}.fv{font-size:.8em;color:var(--mut);margin-left:4px}.fnote{font-size:.92em;color:var(--mut)}a.ext{white-space:nowrap}a.ext::after{content:" \2197";font-size:.8em}
+.ibtn{min-width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.ibtn:hover{background:rgba(255,255,255,.12)}
+.ibtn svg{width:22px;height:22px}
+.qform{flex:1;max-width:640px;margin-left:auto;position:relative}
+.qform input{width:100%;height:40px;border-radius:8px;border:0;padding:0 12px 0 38px;font-size:16px;background:#fff;color:#14201c}
+.qform svg{position:absolute;left:11px;top:10px;width:20px;height:20px;color:#52625b}
+.tnav{display:flex;gap:2px}
+.tnav a{padding:8px 10px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.tnav a:hover,.tnav a.on{background:rgba(255,255,255,.14)}
+.subnav{display:none}
+#menuBtn{display:none}
+
+/* shell */
+.shell{display:grid;grid-template-columns:clamp(260px,19vw,360px) minmax(0,1fr);min-height:calc(100vh - var(--hdr));width:100%}
+.shell.withp{grid-template-columns:clamp(260px,19vw,360px) minmax(0,1fr) clamp(380px,30vw,600px)}
+.toc{position:sticky;top:calc(var(--hdr) + var(--sub));height:calc(100vh - var(--hdr) - var(--sub));overflow:auto;border-right:1px solid var(--line);background:var(--soft);padding:12px 8px 40px}
+.tocf{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px;margin-bottom:8px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li ul{padding-left:14px;display:none}
+.toc li.open>ul{display:block}
+.row{display:flex;align-items:flex-start}
+.tg{flex:none;width:28px;min-height:34px;border:0;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0}
+.tg svg{width:14px;height:14px;transition:transform .15s}
+li.open>.row>.tg svg{transform:rotate(90deg)}
+.tg.none{visibility:hidden}
+.toc a{display:block;flex:1;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.toc a:hover{background:var(--line)}
+.toc a.cur{background:var(--green);color:#fff}
+.toc .grp{font:600 12px/1 Inter,sans-serif;color:var(--mut);padding:14px 8px 6px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--line)}
+.dot.ok{background:#2f9e6a}.dot.part{background:#d8a400}.dot.warn{background:var(--coral)}
+
+main{padding:20px clamp(16px,3vw,56px) 80px;width:100%}
+main>:not(.hero){max-width:60em;margin-inline:auto}
+.crumbs{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-bottom:6px}
+.crumbs a{color:var(--mut)}
+.crumbs span.sep{opacity:.6}
+.ph h1{font-size:clamp(28px,4vw,40px);margin:.2em 0 .35em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--mut);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-weight:600;font-size:13px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.chip.ok{background:color-mix(in srgb,#2f9e6a 14%,transparent);color:var(--okc);border-color:transparent}
+.chip.part{background:color-mix(in srgb,#d8a400 18%,transparent);border-color:transparent}
+.chip.warn{background:color-mix(in srgb,var(--coral) 20%,transparent);color:var(--warnc);border-color:transparent}
+.sttx{flex-basis:100%;font-size:13.5px}
+.tools{margin-left:auto;display:flex;gap:6px}
+.btn{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--link)}
+.btn svg{width:18px;height:18px}
+.btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* document body */
+.doc{font-size:1.03rem}
+.doc>p.status{display:none}
+.doc h2{font-size:26px}.doc h3{font-size:22px}.doc h4{font-size:18.5px}
+
+.doc table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft);font-weight:600}
+.doc .tw{margin:12px 0;border:1px solid var(--line);border-radius:8px}
+.doc .tw table{margin:0}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--lime);background:var(--soft)}
+a.cite{text-decoration:none;border-bottom:1.5px dotted var(--link);font-weight:500}
+a.cite:hover{background:color-mix(in srgb,var(--lime) 60%,transparent)}
+a.cite.sel{background:var(--lime);color:var(--green)}
+mark.flag{background:color-mix(in srgb,var(--coral) 22%,transparent);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pn a{display:block;max-width:48%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px}
+.pn a small{display:block;color:var(--mut)}
+.pn a.nx{text-align:right;margin-left:auto}
+
+/* lists */
+.list{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list a.it{display:flex;gap:12px;align-items:baseline;padding:12px 4px;text-decoration:none;color:var(--ink)}
+.list a.it:hover{background:var(--soft)}
+.list .tt{font-weight:600}
+.list .sub{display:block;font-size:14px;color:var(--mut)}
+.list .rt{margin-left:auto;flex:none;font-size:13px;color:var(--mut);text-align:right}
+.list button.x{border:0;background:transparent;color:var(--mut);min-width:44px;min-height:44px}
+
+/* home */
+.hero{background:var(--green);color:#fff;margin:-20px calc(-1*clamp(16px,3vw,56px)) 0;padding:44px clamp(16px,3vw,56px) 36px}
+.hin{max-width:60em;margin:0 auto}
+.hero h1{font-size:clamp(32px,4vw,54px);margin:0 0 10px;color:#fff}
+.hero p{color:#d6ebe3;max-width:62ch;margin:0 0 22px;font-size:17px}
+.hero .qform{max-width:none;margin:0 0 24px}
+.hero .qform input{height:52px;font-size:17px;padding-left:44px}
+.hero .qform svg{top:16px;left:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tiles a{display:block;background:var(--lime);color:var(--green);border-radius:10px;padding:14px;text-decoration:none;font-weight:600;min-height:88px}
+.tiles a small{display:block;font-weight:400;font-size:13px;color:#2c5a4e;margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:1px solid rgba(255,255,255,.25);margin-top:26px;padding-top:16px}
+.figs div{padding-right:12px}
+.figs b{display:block;font:700 30px/1.1 "Inter Tight",sans-serif;color:#fff}
+.figs span{font-size:13px;color:#cfe5dc}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+.parts a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink)}
+.parts a:hover{border-color:var(--green)}
+.parts b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px}
+.parts span{font-size:13px;color:var(--mut)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.note{font-size:14px;color:var(--mut)}
+
+/* search */
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--bg)}
+.filt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.filt label{font-size:13px;color:var(--mut);display:block}
+.filt select{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);font-size:16px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.chk input{width:20px;height:20px}
+.res{list-style:none;padding:0;margin:8px 0 24px}
+.res li{padding:12px 0;border-bottom:1px solid var(--line)}
+.res a.rt{font-weight:600;text-decoration:none}
+.res .wh{font-size:13px;color:var(--mut)}
+.res p{margin:4px 0 0;font-size:14.5px}
+.res mark{background:var(--hit);color:inherit;border-radius:2px}
+.cnt{font-size:14px;color:var(--mut)}
+
+/* source panel */
+.panel{position:sticky;top:calc(var(--hdr) + var(--sub));height:calc(100vh - var(--hdr) - var(--sub));overflow:auto;border-left:1px solid var(--line);background:var(--panel);display:none}
+.withp .panel{display:block}
+.ph2{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 12px 10px 16px;z-index:2}
+.ph2 .ty{font-size:12.5px;font-weight:600;color:var(--mut)}
+.ph2 h2{font-size:22px;margin:2px 0 8px}
+.ph2 .tools{margin:0;flex-wrap:wrap}
+.pb{padding:12px 16px 60px}
+.src dl{margin:0 0 12px;font-size:14px}
+.src dt{font-weight:600;color:var(--mut);font-size:12.5px;margin-top:12px}
+.src dd{margin:2px 0 0}
+.src dd a{margin-right:4px}
+.src .hd{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:17px;margin:4px 0}
+.ctag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);margin:0 4px 6px 0;text-decoration:none}
+.find{display:flex;gap:6px;align-items:center;margin:14px 0 8px;position:sticky;top:0}
+.find input{flex:1;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:var(--bg)}
+.find span{font-size:13px;color:var(--mut);white-space:nowrap}
+.xt{font-size:14.5px;line-height:1.55}
+.xt blockquote{margin:0;padding:0;border:0;background:none}
+.xt blockquote p{margin:0 0 6px;white-space:pre-wrap}
+.xt p.hit{background:color-mix(in srgb,var(--lime) 75%,transparent);color:#14201c;border-radius:3px}
+.xt p.m{background:var(--hit)}
+.xt p.m.now{outline:2px solid var(--coral)}
+.pinmsg{font-size:13.5px;background:var(--soft);border-radius:8px;padding:8px 10px;margin:10px 0}
+.load{padding:40px 0;color:var(--mut)}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--mut);font-size:14.5px}
+
+#scrim{display:none}
+@media (max-width:1180px){
+ .shell.withp{grid-template-columns:clamp(260px,19vw,360px) minmax(0,1fr)}
+ .panel{position:fixed;right:0;top:calc(var(--hdr) + var(--sub));bottom:0;height:auto;width:min(520px,100%);z-index:25;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
+}
+@media (max-width:1020px){.tnav{display:none}.subnav{display:flex;gap:6px;position:sticky;top:var(--hdr);z-index:20;background:var(--green);padding:0 12px 8px;overflow-x:auto;height:var(--sub);align-items:center}
+ .subnav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+ html{scroll-padding-top:calc(var(--hdr) + 60px)}:root{--sub:46px}}
+@media (max-width:900px){
+ #menuBtn{display:inline-flex}
+ .shell,.shell.withp{grid-template-columns:minmax(0,1fr)}
+ .toc{position:fixed;left:0;top:calc(var(--hdr) + var(--sub));bottom:0;height:auto;width:min(320px,88vw);z-index:26;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.2)}
+ body.drawer .toc{transform:none}
+ body.drawer #scrim,body.sheet #scrim{display:block;position:fixed;inset:var(--hdr) 0 0 0;background:rgba(0,0,0,.35);z-index:24}
+ .panel{width:100%}
+ .brand span{display:none}
+}
+@media (max-width:600px){.top{gap:4px;padding:0 6px}.qform input{padding-left:34px}.doc{font-size:16px}
+ table{font-size:13px}.meta .tools{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ .top,.subnav,.toc,.panel,#scrim,.tools,.pn,.crumbs,.hero .qform,.find{display:none!important}
+ .shell,.shell.withp{display:block}
+ main{max-width:none;padding:0}
+ body{background:#fff;color:#000;font-size:11pt}
+ a{color:#000}a.cite{border:0}
+ .doc>p.status{display:block}
+ .doc .tw{border:0;overflow:visible}
+ .hero{background:#fff;color:#000;margin:0;padding:0}.hero h1,.hero p,.figs b,.figs span{color:#000}
+ h1,h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <button class="ibtn" id="menuBtn" aria-label="Open contents" aria-controls="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <button class="ibtn" id="backBtn" aria-label="Back" title="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+ <a class="brand" href="#home"><b>2026</b><span>Tax research guide</span></a>
+ <form class="qform" id="topq" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="topqi" type="search" placeholder="Search the guide and sources" aria-label="Search the guide and sources" autocomplete="off"></form>
+ <nav class="tnav" id="tnav" aria-label="Shortcuts"></nav>
+ <a class="ibtn" href="#saved" aria-label="Saved and recent" title="Saved and recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></a>
+</header>
+<nav class="subnav" id="subnav" aria-label="Shortcuts"></nav>
+<div class="shell" id="shell">
+ <nav class="toc" id="toc" aria-label="Contents">
+  <input class="tocf" id="tocf" type="search" placeholder="Filter contents" aria-label="Filter contents">
+  <div id="tree"><p class="load">Loading contents</p></div>
+ </nav>
+ <main id="main"><p class="load" id="boot">Loading the guide</p></main>
+ <aside class="panel" id="panel" aria-label="Source text"></aside>
+</div>
+<div id="scrim"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
+ page:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 5 7 7-7 7"/></svg>'};
+const S={g:null,src:null,pg:{},ent:{},partOf:{},rev:{},chunks:{},q:'',f:{part:'',ch:'',type:'',state:'',deep:false},panel:null,special:{}};
+const TYPES={irc:'Internal Revenue Code',reg:'Treasury regulation',guid:'IRS guidance',c230:'Circular 230'};
+const STATES={TX:'Texas',LA:'Louisiana',FL:'Florida',MS:'Mississippi',AR:'Arkansas'};
+
+// storage, safe
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BM='trg.bookmarks.v1',HI='trg.history.v1';
+const bms=()=>store.get(BM,[]);
+const isBm=id=>bms().some(b=>b.id===id);
+function toggleBm(id,t,k){let b=bms();if(b.some(x=>x.id===id))b=b.filter(x=>x.id!==id);else b.unshift({id,t,k,ts:Date.now()});store.set(BM,b);return b.some(x=>x.id===id)}
+function addHist(id,t,k){let h=store.get(HI,[]).filter(x=>x.id!==id);h.unshift({id,t,k,ts:Date.now()});store.set(HI,h.slice(0,40))}
+
+async function getJSON(url,label){
+ const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+ if(!r.body||!label)return r.json();
+ const rd=r.body.getReader();let got=0,parts=[];
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const b=$('#boot');if(b)b.textContent=label+' ('+Math.round(got/1024)+' KB received)'}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+ return JSON.parse(new TextDecoder().decode(all));
+}
+
+function tone(st){if(!st)return['',''];
+ if(/from training|not yet|unverified|not re-read/i.test(st))return['warn','Partly verified'];
+ if(/except/i.test(st))return['part','Verified, marked items open'];
+ if(/verified|checked/i.test(st))return['ok','Verified'];
+ return['','Summary']}
+
+const pageTitle=id=>S.pg[id]?S.pg[id].t:(S.ent[id]?S.ent[id].t:id);
+
+// ---------- contents tree ----------
+function buildTree(){
+ const node=(n,depth)=>{const kids=n.c&&n.c.length;const p=S.pg[n.id];const tn=p&&p.k==='chapter'?tone(p.st)[0]:'';
+  return `<li data-id="${esc(n.id)}" data-t="${esc(n.t.toLowerCase())}"><div class="row"><button class="tg${kids?'':' none'}" aria-label="Show or hide ${esc(n.t)}" aria-expanded="false" tabindex="${kids?0:-1}">${IC.chev}</button><a href="#${esc(n.id)}">${tn?`<span class="dot ${tn}"></span>`:''}${esc(n.t)}</a></div>${kids?`<ul>${n.c.map(c=>node(c,depth+1)).join('')}</ul>`:''}</li>`};
+ const g=S.g.tree, front=g.filter(n=>!S.pg[n.id]||S.pg[n.id].k==='front'), parts=g.filter(n=>S.pg[n.id]&&S.pg[n.id].k==='part');
+ const lib={id:'source-library',t:'Source library',c:S.src.parts.filter(p=>p.id!=='lib-how-to-use').map(p=>({id:p.id,t:p.t}))};
+ $('#tree').innerHTML=`<ul><li data-id="home" data-t="home"><div class="row"><span class="tg none"></span><a href="#home">Home</a></div></li></ul>
+ <div class="grp">Guide</div><ul>${front.filter(n=>n.id!=='change-log').map(n=>node(n,0)).join('')}</ul>
+ <div class="grp">Parts</div><ul>${parts.map(n=>node(n,0)).join('')}</ul>
+ <div class="grp">Sources and tools</div><ul>${node(lib,0)}${front.filter(n=>n.id==='change-log').map(n=>node(n,0)).join('')}<li data-id="search" data-t="search"><div class="row"><span class="tg none"></span><a href="#search">Search with filters</a></div></li><li data-id="saved" data-t="saved"><div class="row"><span class="tg none"></span><a href="#saved">Saved and recent</a></div></li></ul>`;
+}
+function markTree(id,pid){
+ const tree=$('#tree');tree.querySelectorAll('a.cur').forEach(a=>a.classList.remove('cur'));
+ const li=tree.querySelector(`li[data-id="${CSS.escape(id)}"]`)||tree.querySelector(`li[data-id="${CSS.escape(pid||'')}"]`);
+ if(!li)return;li.querySelector(':scope>.row>a').classList.add('cur');
+ let p=li.parentElement.closest('li');while(p){setOpen(p,true);p=p.parentElement.closest('li')}
+ const a=li.querySelector(':scope>.row>a');const r=a.getBoundingClientRect(),tr=$('#toc').getBoundingClientRect();
+ if(r.top<tr.top||r.bottom>tr.bottom)a.scrollIntoView({block:'center'});
+}
+function setOpen(li,on){li.classList.toggle('open',on);const b=li.querySelector(':scope>.row>.tg');if(b)b.setAttribute('aria-expanded',on)}
+$('#tree').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b&&!b.classList.contains('none')){const li=b.closest('li');setOpen(li,!li.classList.contains('open'))}});
+$('#tocf').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const lis=[...$('#tree').querySelectorAll('li')];
+ if(!q){lis.forEach(li=>{li.style.display='';});return}
+ lis.forEach(li=>li.style.display='none');
+ lis.filter(li=>li.dataset.t.includes(q)).forEach(li=>{li.style.display='';let p=li.parentElement.closest('li');while(p){p.style.display='';setOpen(p,true);p=p.parentElement.closest('li')}})});
+
+// ---------- views ----------
+const M=()=>$('#main');
+function crumbs(list){return `<nav class="crumbs" aria-label="Breadcrumbs">${[['home','Home'],...list].map((c,i,a)=>i<a.length-1?`<a href="#${esc(c[0])}">${esc(c[1])}</a><span class="sep">›</span>`:`<span aria-current="page">${esc(c[1])}</span>`).join('')}</nav>`}
+function bmBtn(id,t,k){const on=isBm(id);return `<button class="btn bm${on?' on':''}" data-bm="${esc(id)}" data-t="${esc(t)}" data-k="${esc(k)}" aria-pressed="${on}">${IC.star}<span>${on?'Saved':'Save'}</span></button>`}
+
+function home(){
+ const st=S.g.stats, parts=S.g.pages.filter(p=>p.k==='part');
+ const max=Math.max(...parts.map(p=>p.secs.length));
+ const rec=store.get(HI,[]).slice(0,6), bm=bms().slice(0,6);
+ const sp=S.special;
+ M().innerHTML=`<section class="hero"><div class="hin"><h1>Federal tax research guide, 2026</h1>
+ <p>56 chapters in 11 parts. Every one of the ${st.cites.toLocaleString()} citations opens the exact official wording beside the page you are reading.</p>
+ <form class="qform" id="heroq" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="heroqi" type="search" placeholder="Search a topic, a Code section like 163(j), or a form" aria-label="Search the guide and sources"></form>
+ <div class="tiles">${[[sp.quick,'2026 quick sheet','Rates, brackets and limits'],[sp.cal,'Tax calendar','2027 filing season dates'],[sp.news,"What's new",'Changes and weekly log'],[sp.index,'Topic index','Find a topic fast'],['source-library','Source library','Official wording']].filter(x=>x[0]).map(x=>`<a href="#${esc(x[0])}">${esc(x[1])}<small>${esc(x[2])}</small></a>`).join('')}</div>
+ <div class="figs"><div><b>${st.irc}</b><span>Code sections in exact wording</span></div><div><b>${st.reg}</b><span>regulations in exact wording</span></div><div><b>${st.guid}</b><span>IRS guidance entries</span></div><div><b>${st.c230}</b><span>Circular 230 sections</span></div></div></div></section>
+ <h2>Browse by part</h2><div class="parts">${parts.map(p=>`<a href="#${esc(p.id)}"><b>${esc(p.t.replace(/\.$/,''))}</b><span>${p.secs.length} ${p.secs.length===1?'chapter':'chapters'}</span><div class="bar"><i style="width:${Math.round(p.secs.length/max*100)}%"></i></div></a>`).join('')}</div>
+ <div class="cols"><div><h2>Recently viewed</h2>${rec.length?`<ul class="list">${rec.map(h=>`<li><a class="it" href="#${esc(h.id)}"><span class="tt">${esc(h.t)}</span></a></li>`).join('')}</ul>`:'<p class="empty">Pages and sources you open show up here, on this device only.</p>'}</div>
+ <div><h2>Saved</h2>${bm.length?`<ul class="list">${bm.map(h=>`<li><a class="it" href="#${esc(h.id)}"><span class="tt">${esc(h.t)}</span></a></li>`).join('')}</ul>`:'<p class="empty">Press Save on any page or source to keep it here, on this device only.</p>'}</div></div>
+ <p class="note">Cases and the five states' statutes don't have their exact wording in the source library yet. Chapter text for them is in the guide.</p>`;
+ $('#heroq').addEventListener('submit',e=>{e.preventDefault();goSearch($('#heroqi').value)});
+ document.title='Tax research guide 2026';
+}
+
+function pageView(pid,anchor){
+ const p=S.pg[pid];const part=p.p?S.pg[p.p]:null;
+ const [tn,tl]=tone(p.st);
+ const cr=part?[[part.id,part.t.replace(/\.$/,'')],[p.id,p.t]]:[[p.id,p.t]];
+ let body=p.h;
+ if(p.k==='part'){
+  body+=`<ul class="list">${p.secs.map(([id])=>{const c=S.pg[id];const [t2,l2]=tone(c.st);return `<li><a class="it" href="#${esc(id)}"><span><span class="tt"><span class="dot ${t2}"></span>${esc(c.t)}</span><span class="sub">${esc(l2)}${c.lv?' · last verified '+esc(c.lv):''}</span></span></a></li>`}).join('')}</ul>`;
+ }
+ // prev/next among chapter-level reading order
+ const order=S.order, i=order.indexOf(pid), pv=order[i-1], nx=order[i+1];
+ M().innerHTML=`${crumbs(cr)}<div class="ph"><h1>${esc(p.t)}</h1></div>
+ <div class="meta">${tl?`<span class="chip ${tn}">${esc(tl)}</span>`:''}${p.lv?`<span>Last verified ${esc(p.lv)}</span>`:''}<span class="tools">${bmBtn(p.id,p.t,p.k)}</span>${p.st?`<span class="sttx">Status: ${esc(p.st)}</span>`:''}</div>
+ <article class="doc">${body}</article>
+ <nav class="pn">${pv?`<a href="#${esc(pv)}"><small>Previous</small>${esc(pageTitle(pv))}</a>`:''}${nx?`<a class="nx" href="#${esc(nx)}"><small>Next</small>${esc(pageTitle(nx))}</a>`:''}</nav>`;
+ document.title=p.t+' · Tax research guide 2026';
+ if(anchor&&anchor!==pid){const el=document.getElementById(anchor);if(el){el.scrollIntoView();return}}
+ window.scrollTo(0,0);
+}
+
+function libHome(){
+ const how=S.src.parts.find(p=>p.id==='lib-how-to-use');
+ const parts=S.src.parts.filter(p=>p.id!=='lib-how-to-use');
+ M().innerHTML=`${crumbs([['source-library','Source library']])}<div class="ph"><h1>Source library</h1></div>
+ <div class="meta"><span>${S.src.entries.length} entries</span><span class="tools">${bmBtn('source-library','Source library','lib')}</span></div>
+ <div class="sbox" style="margin:16px 0"><input id="libf" type="search" placeholder="Find a source, for example 163, 1.1411-4 or 2025-32" aria-label="Find a source"></div>
+ <ul class="list" id="libres"></ul>
+ <h2>Parts</h2><ul class="list">${parts.map(p=>`<li><a class="it" href="#${esc(p.id)}"><span class="tt">${esc(p.t)}</span><span class="rt">${p.e.length} ${p.e.length===1?'entry':'entries'}</span></a></li>`).join('')}</ul>
+ <article class="doc"><h2>How to use the source library</h2>${how?how.h:''}</article>`;
+ const f=$('#libf');f.addEventListener('input',()=>{const q=f.value.trim().toLowerCase();const r=q?S.src.entries.filter(e=>(e.t+' '+e.hd).toLowerCase().includes(q)).slice(0,40):[];
+  $('#libres').innerHTML=r.map(entryRow).join('')});
+ document.title='Source library · Tax research guide 2026';window.scrollTo(0,0);
+}
+const entryRow=e=>`<li><a class="it" href="#${esc(e.id)}" data-open="${esc(e.id)}"><span><span class="tt">${esc(e.t)}</span>${e.hd?`<span class="sub">${esc(e.hd)}</span>`:''}</span><span class="rt">${e.ci.length?`cited in ${e.ci.length}`:''}</span></a></li>`;
+function libPart(id){
+ const p=S.src.parts.find(x=>x.id===id);
+ M().innerHTML=`${crumbs([['source-library','Source library'],[p.id,p.t]])}<div class="ph"><h1>${esc(p.t)}</h1></div>
+ <div class="meta"><span>${p.e.length} ${p.e.length===1?'entry':'entries'}</span><span class="tools">${bmBtn(p.id,p.t,'lib')}</span></div>
+ <article class="doc">${p.h}</article>${p.e.length?`<ul class="list">${p.e.map(i=>entryRow(S.ent[i])).join('')}</ul>`:''}`;
+ document.title=p.t+' · Tax research guide 2026';window.scrollTo(0,0);
+}
+
+// ---------- sources ----------
+async function entryHTML(id){const e=S.ent[id];const f='data/src-'+String(e.f).padStart(2,'0')+'.json';
+ if(!S.chunks[e.f])S.chunks[e.f]=getJSON(f);return (await S.chunks[e.f])[id]||''}
+function srcBody(e,html){
+ // keep entry text, drop the lines shown as structured fields above it
+ const box=document.createElement('div');box.innerHTML=html;
+ [...box.children].forEach(n=>{const t=n.textContent.trim();
+  if(n.tagName==='P'&&(/Official source/.test(t)||/^Pinpoints cited/.test(t)||/^Cited in the guide/.test(t)||/^Related (sources|Code)/.test(t)||(e.hd&&t===e.hd)))n.remove();
+  else if(n.tagName==='UL'&&n.previousElementSibling==null&&/lib-/.test(n.innerHTML)&&/IRS guidance:|Code:|Regulations?:|Circular 230:/.test(t))n.remove()});
+ // remove the related list if still present right at top
+ const ul=box.querySelector(':scope>ul');if(ul&&/^(IRS guidance|Code|Regulations?|Circular 230|Internal Revenue Code|Treasury)/.test(ul.textContent.trim()))ul.remove();
+ return box.innerHTML}
+function relOf(e){const s=new Set(e.rl);(S.rev[e.id]||[]).forEach(x=>s.add(x));return [...s].filter(x=>S.ent[x])}
+function srcHeader(e){
+ const rel=relOf(e), [tn]=/^Exact text/.test(e.stt)?['ok']:['warn'];
+ return `<div class="src"><div class="hd">${esc(e.hd||e.t)}</div>
+ <span class="chip ${tn}">${esc(e.stt.replace(/\.$/,''))}</span>
+ <dl>${e.off?`<dt>Official source</dt><dd><a href="${esc(e.off)}" target="_blank" rel="noopener">${esc(e.off.replace(/^https:\/\//,'').replace(/\/$/,''))}</a></dd>`:''}
+ ${e.pn?`<dt>Pinpoints cited in the guide</dt><dd>${esc(e.pn)}</dd>`:''}
+ ${rel.length?`<dt>Related sources</dt><dd>${rel.map(r=>`<a class="ctag" href="#${esc(r)}" data-open="${esc(r)}">${esc(S.ent[r].t.split(':')[0])}</a>`).join('')}</dd>`:''}
+ ${e.ci.length?`<dt>Chapters that cite it</dt><dd>${e.ci.map(c=>`<a class="ctag" href="#${esc(c)}">${esc(pageTitle(c))}</a>`).join('')}</dd>`:''}</dl></div>`}
+async function openPanel(id,pin){
+ const e=S.ent[id];if(!e)return;S.panel=id;
+ const P=$('#panel');$('#shell').classList.add('withp');document.body.classList.add('sheet');
+ P.innerHTML=`<div class="ph2"><div class="ty">${esc(TYPES[e.ty]||'Source')}</div><h2>${esc(e.t)}</h2><div class="tools"><a class="btn" href="#${esc(id)}">${IC.page}<span>Open as page</span></a>${bmBtn(id,e.t,'src')}<button class="btn" id="pclose" aria-label="Close source panel">${IC.close}</button></div></div>
+ <div class="pb">${srcHeader(e)}<p class="load">Loading the exact text</p></div>`;
+ P.scrollTop=0;$('#pclose').addEventListener('click',closePanel);
+ let html='';try{html=await entryHTML(id)}catch(err){html='<p>The text could not be loaded. Try again.</p>'}
+ if(S.panel!==id)return;
+ const pb=P.querySelector('.pb');
+ pb.innerHTML=srcHeader(e)+textBlock(e,html);
+ wireText(pb,P,pin,e);
+}
+function textBlock(e,html){const b=srcBody(e,html);
+ return `<div class="find"><input type="search" class="fi" placeholder="Find in this text" aria-label="Find in this text"><span class="fc"></span></div><div class="pm"></div><div class="xt doc">${b}</div>`}
+function lines(root){return [...root.querySelectorAll('.xt blockquote p, .xt>p')].map(p=>{const raw=p.textContent;const lead=(raw.match(/^[\s\u2003\u00a0]*/)||[''])[0].length;return {p,dep:lead,tx:raw.trim()}})}
+const mcls=t=>{const v=t.slice(1,-1);if(/^\d+$/.test(v))return 'n';if(/^[ivxl]+$/.test(v)&&v.length>1)return 'r';if(/^[IVXL]+$/.test(v)&&v.length>1)return 'R';if(/^[a-z]$/.test(v))return /^[ivx]$/.test(v)?'ai':'a';if(/^[A-Z]$/.test(v))return 'A';return 'o'};
+function findFlat(ls,toks){let from=0,hit=null,n=0;const seen=[];
+ for(const t of toks){let found=null;
+  for(let i=from;i<ls.length;i++){const m=ls[i].tx.match(/^\([A-Za-z0-9]+\)/);
+   if(m&&ls[i].tx.startsWith(t)){found=i;break}
+   if(m&&hit!==null){const c=mcls(m[0]);if(c!=='ai'&&seen.includes(c))break}}
+  if(found===null)break;seen.push(mcls(t));hit=found;from=found+1;n++}
+ return hit===null?null:{i:hit,d:-1,matched:n,flat:true}}
+function findPin(ls,toks){
+ if(new Set(ls.filter(l=>l.tx).map(l=>l.dep)).size<2)return findFlat(ls,toks);
+ const cand=ls.filter(l=>/^\([a-z0-9]+\)/i.test(l.tx));if(!cand.length)return null;
+ const minD=Math.min(...cand.map(l=>l.dep));let from=0,d=-1,hit=null,depth=0;
+ for(const t of toks){let found=null;
+  for(let i=from;i<ls.length;i++){const l=ls[i];
+   if(hit!==null&&l.dep<=d&&/^\([A-Za-z0-9]+\)/.test(l.tx))break;
+   if(l.tx.startsWith(t)&&(hit===null?l.dep===minD:l.dep>d)){found=i;break}}
+  if(found===null)break;hit=found;d=ls[found].dep;from=found+1;depth++}
+ return hit===null?null:{i:hit,d,matched:depth}}
+function pinTail(e,pin){if(!pin)return '';let p=pin.replace(/\s+/g,'');const key=e.t.replace(/^.*?§\s*/,'').split(':')[0].replace(/\s+/g,'');const i=key?p.indexOf(key):-1;
+ return i>=0?p.slice(i+key.length):p.replace(/^.*?§+[\d.]+[A-Za-z]*(-\d+T?)?/,'')}
+function wireText(root,scroller,pin,e){const tail=e?pinTail(e,pin):'';
+ const ls=lines(root);const pm=root.querySelector('.pm');
+ if(pin){const toks=(tail.match(/\([A-Za-z0-9]+\)/g)||[]);
+  if(toks.length&&ls.length){const r=findPin(ls,toks);
+   if(r){let j=r.i;ls[j].p.classList.add('hit');if(r.flat){for(j=r.i+1;j<ls.length&&!/^\([A-Za-z0-9]+\)/.test(ls[j].tx);j++)ls[j].p.classList.add('hit')}else for(j=r.i+1;j<ls.length&&!(ls[j].dep<=r.d&&/^\([A-Za-z0-9]+\)/.test(ls[j].tx));j++)ls[j].p.classList.add('hit');
+    pm.innerHTML=`<p class="pinmsg">Showing ${esc(pin)}${r.matched<toks.length?', at the closest level found':''}. The highlighted lines are the cited part.</p>`;
+    setTimeout(()=>ls[r.i].p.scrollIntoView({block:'center'}),30)}}
+ }
+ const fi=root.querySelector('.fi'),fc=root.querySelector('.fc');let ms=[],k=-1;
+ const go=()=>{ms.forEach(m=>m.classList.remove('now'));if(ms[k]){ms[k].classList.add('now');ms[k].scrollIntoView({block:'center'})}fc.textContent=ms.length?(k+1)+' of '+ms.length:(fi.value.trim()?'none':'')};
+ let tmo;fi.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(()=>{const q=fi.value.trim().toLowerCase();ls.forEach(l=>l.p.classList.remove('m','now'));ms=q?ls.filter(l=>l.tx.toLowerCase().includes(q)).map(l=>l.p):[];ms.forEach(m=>m.classList.add('m'));k=ms.length?0:-1;go()},200)});
+ fi.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(ms.length){k=(k+(ev.shiftKey?-1:1)+ms.length)%ms.length;go()}}});
+}
+function closePanel(){S.panel=null;$('#shell').classList.remove('withp');document.body.classList.remove('sheet');document.querySelectorAll('a.cite.sel').forEach(a=>a.classList.remove('sel'))}
+async function entryPage(id){
+ const e=S.ent[id];const part=S.src.parts.find(p=>p.id===e.pt);
+ M().innerHTML=`${crumbs([['source-library','Source library'],[part.id,part.t.split('.')[0]],[id,e.t]])}<div class="ph"><h1>${esc(e.t)}</h1></div>
+ <div class="meta"><span>${esc(TYPES[e.ty]||'Source')}</span><span class="tools">${bmBtn(id,e.t,'src')}</span></div><div id="ebody"><div class="src">${srcHeader(e)}</div><p class="load">Loading the exact text</p></div>`;
+ document.title=e.t+' · Tax research guide 2026';window.scrollTo(0,0);
+ let html='';try{html=await entryHTML(id)}catch(err){html='<p>The text could not be loaded. Try again.</p>'}
+ const b=$('#ebody');if(!b)return;b.innerHTML=srcHeader(e)+textBlock(e,html);wireText(b,window,null);
+}
+
+// ---------- search ----------
+function goSearch(q){S.q=(q||'').trim();if(location.hash==='#search')searchView();else location.hash='search'}
+function searchView(){
+ const f=S.f, parts=S.g.pages.filter(p=>p.k==='part');
+ const chs=S.g.pages.filter(p=>p.k==='chapter'&&(!f.part||p.p===f.part));
+ M().innerHTML=`${crumbs([['search','Search']])}<div class="ph"><h1>Search</h1></div>
+ <form class="sbox" id="sform" role="search"><input id="sq" type="search" value="${esc(S.q)}" placeholder="Words, a Code section like 163(j), a form number" aria-label="Search words"><button class="btn" type="submit">Search</button></form>
+ <div class="filt">
+ <div><label for="fpart">Topic area</label><select id="fpart"><option value="">All parts</option>${parts.map(p=>`<option value="${esc(p.id)}"${f.part===p.id?' selected':''}>${esc(p.t.replace(/\.$/,''))}</option>`).join('')}</select></div>
+ <div><label for="fch">Chapter</label><select id="fch"><option value="">All chapters</option>${chs.map(p=>`<option value="${esc(p.id)}"${f.ch===p.id?' selected':''}>${esc(p.t)}</option>`).join('')}</select></div>
+ <div><label for="ftype">Source type</label><select id="ftype">${[['','Guide and sources'],['guide','Guide text only'],['irc','Internal Revenue Code'],['reg','Treasury regulations'],['guid','IRS guidance'],['c230','Circular 230']].map(([v,t])=>`<option value="${v}"${f.type===v?' selected':''}>${t}</option>`).join('')}</select></div>
+ <div><label for="fst">State</label><select id="fst"><option value="">Any state or none</option>${Object.entries(STATES).map(([k,v])=>`<option value="${k}"${f.state===k?' selected':''}>${v}</option>`).join('')}</select></div></div>
+ <label class="chk"><input type="checkbox" id="fdeep"${f.deep?' checked':''}> Also search the exact wording of every source (loads about 6 MB the first time)</label>
+ <div id="sres"></div>`;
+ const run=()=>{S.q=$('#sq').value.trim();S.lim=40;doSearch()};
+ $('#sform').addEventListener('submit',e=>{e.preventDefault();run()});
+ let t;$('#sq').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,250)});
+ $('#fpart').addEventListener('change',e=>{f.part=e.target.value;f.ch='';searchView()});
+ $('#fch').addEventListener('change',e=>{f.ch=e.target.value;doSearch()});
+ $('#ftype').addEventListener('change',e=>{f.type=e.target.value;doSearch()});
+ $('#fst').addEventListener('change',e=>{f.state=e.target.value;doSearch()});
+ $('#fdeep').addEventListener('change',e=>{f.deep=e.target.checked;doSearch()});
+ document.title='Search · Tax research guide 2026';
+ doSearch();if(!S.q)$('#sq').focus();
+}
+const norm=s=>s.toLowerCase().replace(/§\s*/g,'§').replace(/\s+/g,' ');
+function terms(q){const out=[];q.replace(/"([^"]+)"|(\S+)/g,(m,a,b)=>{out.push(norm(a||b).replace(/^§/,''))});return out.filter(Boolean)}
+function snip(text,ts){const low=text.toLowerCase();let at=-1;for(const t of ts){const i=low.indexOf(t);if(i>=0&&(at<0||i<at))at=i}
+ const s=Math.max(0,at-90),e=Math.min(text.length,(at<0?0:at)+200);let out=(s>0?'… ':'')+text.slice(s,e)+(e<text.length?' …':'');
+ let h=esc(out);ts.forEach(t=>{if(t.length<2)return;const re=new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,m=>'<mark>'+m+'</mark>')});return h}
+let deepLoading=null;
+async function loadAll(){if(deepLoading)return deepLoading;const n=S.g.stats.chunks;let done=0;
+ deepLoading=Promise.all([...Array(n).keys()].map(i=>{if(!S.chunks[i])S.chunks[i]=getJSON('data/src-'+String(i).padStart(2,'0')+'.json');return S.chunks[i].then(c=>{done++;const el=$('#deepmsg');if(el)el.textContent='Loading source wording: '+done+' of '+n+' files';return c})}))
+ .then(all=>{S.full={};const d=document.createElement('div');all.forEach(c=>Object.entries(c).forEach(([id,h])=>{d.innerHTML=h;const bq=d.querySelector('blockquote');S.full[id]=(bq?bq.textContent:d.textContent).replace(/\s+/g,' ')}));return S.full});return deepLoading}
+async function doSearch(){
+ const box=$('#sres');if(!box)return;const ts=terms(S.q),f=S.f;
+ if(!ts.length){box.innerHTML='<p class="empty">Type words above. Results come from the guide and the source library, and the filters narrow them by part, chapter, source type and state.</p>';return}
+ if(f.deep&&!S.full){box.innerHTML='<p class="load" id="deepmsg">Loading source wording</p>';await loadAll();if(!$('#sres'))return}
+ const stCh=f.state?S.stateCh[f.state]:null;
+ const okPage=pg=>{const p=S.pg[pg];if(!p)return false;if(f.ch&&pg!==f.ch)return false;if(f.part&&(p.p||p.id)!==f.part)return false;return true};
+ // guide
+ let gr=[];if(!f.type||f.type==='guide'){
+  for(const c of S.search){if(!okPage(c.pg))continue;if(f.state&&!c.st.includes(f.state))continue;
+   const hay=norm(c.t+' '+c.x);if(!ts.every(t=>hay.includes(t)))continue;
+   const tl=norm(c.t);let sc=ts.reduce((a,t)=>a+(tl.includes(t)?20:0)+Math.min(10,hay.split(t).length-1),0);gr.push({c,sc})}
+  gr.sort((a,b)=>b.sc-a.sc)}
+ // sources
+ let sr=[];if(f.type!=='guide'){
+  for(const e of S.src.entries){if(f.type&&e.ty!==f.type)continue;
+   if(f.part||f.ch||f.state){if(!e.ci.some(c=>okPage(c)&&(!f.state||c===stCh)))continue}
+   const head=norm(e.t+' '+e.hd+' '+e.pn);const body=f.deep&&S.full?norm(S.full[e.id]||''):'';
+   if(!ts.every(t=>head.includes(t)||body.includes(t)))continue;
+   const sc=ts.reduce((a,t)=>a+(norm(e.t).includes(t)?30:0)+(head.includes(t)?10:0)+(body?Math.min(10,body.split(t).length-1):0),0);sr.push({e,sc,inBody:!ts.every(t=>head.includes(t))})}
+  sr.sort((a,b)=>b.sc-a.sc)}
+ const lim=S.lim||40;
+ box.innerHTML=`${(!f.type||f.type==='guide')?`<h2>In the guide <span class="cnt">${gr.length}</span></h2>${gr.length?`<ul class="res">${gr.slice(0,lim).map(({c})=>{const p=S.pg[c.pg];const part=p.p?S.pg[p.p].t.split('.')[0]+' · ':'';return `<li><a class="rt" href="#${esc(c.s)}">${esc(c.t)}</a><div class="wh">${esc(part+(c.s!==c.pg?p.t:''))}</div><p>${snip(c.x,ts)}</p></li>`}).join('')}</ul>`:'<p class="empty">No guide pages match all the words. Try fewer words or clear a filter.</p>'}`:''}
+ ${f.type!=='guide'?`<h2>In the source library <span class="cnt">${sr.length}</span></h2>${sr.length?`<ul class="res">${sr.slice(0,lim).map(({e,inBody})=>`<li><a class="rt" href="#${esc(e.id)}" data-open="${esc(e.id)}">${esc(e.t)}</a><div class="wh">${esc(TYPES[e.ty])}${e.ci.length?' · cited in '+e.ci.length+(e.ci.length===1?' chapter':' chapters'):''}</div><p>${inBody&&S.full?snip(S.full[e.id]||'',ts):esc(e.hd||'')}</p></li>`).join('')}</ul>`:`<p class="empty">No sources match${f.deep?'':' by name or heading. Tick the box above to search their exact wording too'}.</p>`}`:''}
+ ${(gr.length>lim||sr.length>lim)?`<button class="btn" id="more">Show more results</button>`:''}`;
+ const mb=$('#more');if(mb)mb.addEventListener('click',()=>{S.lim=lim+60;doSearch()});
+}
+
+function savedView(){
+ const b=bms(),h=store.get(HI,[]);
+ const row=(x,kind)=>`<li><div class="row"><a class="it" href="#${esc(x.id)}" style="flex:1"><span><span class="tt">${esc(x.t)}</span><span class="sub">${x.k==='src'?'Source':x.k==='lib'?'Source library':'Guide'} · ${new Date(x.ts).toLocaleDateString()}</span></span></a>${kind==='b'?`<button class="x" data-rm="${esc(x.id)}" aria-label="Remove ${esc(x.t)} from saved">${IC.close}</button>`:''}</div></li>`;
+ M().innerHTML=`${crumbs([['saved','Saved and recent']])}<div class="ph"><h1>Saved and recent</h1></div><p class="note">Kept in this browser on this device only.</p>
+ <h2>Saved <span class="cnt">${b.length}</span></h2>${b.length?`<ul class="list">${b.map(x=>row(x,'b')).join('')}</ul>`:'<p class="empty">Nothing saved yet. Press Save on a page or a source.</p>'}
+ <h2>Recently viewed <span class="cnt">${h.length}</span></h2>${h.length?`<ul class="list">${h.map(x=>row(x,'h')).join('')}</ul><button class="btn" id="clrh">Clear recent history</button>`:'<p class="empty">No history yet.</p>'}`;
+ M().querySelectorAll('[data-rm]').forEach(x=>x.addEventListener('click',()=>{store.set(BM,bms().filter(y=>y.id!==x.dataset.rm));savedView()}));
+ const c=$('#clrh');if(c)c.addEventListener('click',()=>{store.set(HI,[]);savedView()});
+ document.title='Saved and recent · Tax research guide 2026';window.scrollTo(0,0);
+}
+
+// ---------- routing ----------
+S.stack=[];S.goingBack=false;
+function updBack(){const b=$('#backBtn');if(b)b.disabled=S.stack.length<2}
+function goBack(){if(S.stack.length<2)return;S.stack.pop();S.goingBack=true;const t=S.stack[S.stack.length-1];const now='#'+(decodeURIComponent(location.hash.slice(1))||'home');if(now===t)route();else location.hash=t.slice(1)}
+function route(){
+ const id=decodeURIComponent(location.hash.slice(1))||'home';
+ const cur='#'+id;
+ if(S.goingBack)S.goingBack=false;else if(S.stack[S.stack.length-1]!==cur){S.stack.push(cur);if(S.stack.length>200)S.stack.shift()}
+ updBack();
+ document.body.classList.remove('drawer');
+ if(window.innerWidth<=900&&S.panel&&!S.ent[id])closePanel();
+ let pid=null;
+ if(id==='home')home();
+ else if(id==='search')searchView();
+ else if(id==='saved')savedView();
+ else if(id==='source-library'){libHome();addHist(id,'Source library','lib')}
+ else if(S.src.parts.some(p=>p.id===id)){libPart(id);addHist(id,S.src.parts.find(p=>p.id===id).t,'lib')}
+ else if(S.ent[id]){if(S.panel===id)closePanel();entryPage(id);addHist(id,S.ent[id].t,'src')}
+ else if(S.g.idmap[id]){pid=S.g.idmap[id];pageView(pid,id);addHist(pid,S.pg[pid].t,S.pg[pid].k)}
+ else{M().innerHTML=`${crumbs([[id,'Not found']])}<h1>That page isn't in the guide</h1><p><a href="#home">Go to the home page</a> or <a href="#search">search</a>.</p>`}
+ markTree(id,pid||(S.ent[id]?S.ent[id].pt:null));
+ document.querySelectorAll('.tnav a,.subnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(pid||id)));
+}
+
+document.addEventListener('click',e=>{
+ const bm=e.target.closest('[data-bm]');
+ if(bm){const on=toggleBm(bm.dataset.bm,bm.dataset.t,bm.dataset.k);document.querySelectorAll(`[data-bm="${CSS.escape(bm.dataset.bm)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Saved':'Save'});return}
+ const a=e.target.closest('a');if(!a)return;
+ const href=a.getAttribute('href')||'';
+ if(a.classList.contains('cite')&&href.startsWith('#lib-')){e.preventDefault();document.querySelectorAll('a.cite.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');openPanel(href.slice(1),a.textContent);return}
+ if($('#panel').contains(a)&&href.startsWith('#lib-')&&S.ent[href.slice(1)]){e.preventDefault();openPanel(href.slice(1),null);return}
+ if(a.closest('#panel')&&href.startsWith('#')&&!S.ent[href.slice(1)]&&window.innerWidth<=1180)closePanel();
+});
+$('#backBtn').addEventListener('click',goBack);
+$('#menuBtn').addEventListener('click',()=>{document.body.classList.toggle('drawer')});
+$('#scrim').addEventListener('click',()=>{document.body.classList.remove('drawer');if(document.body.classList.contains('sheet')&&window.innerWidth<=900)closePanel()});
+document.addEventListener('keydown',e=>{
+ if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();goBack();return}
+ if(e.key==='Escape'){if(document.body.classList.contains('drawer'))document.body.classList.remove('drawer');else if(S.panel)closePanel()}
+ if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#topqi').focus()}});
+$('#topq').addEventListener('submit',e=>{e.preventDefault();goSearch($('#topqi').value);$('#topqi').blur()});
+window.addEventListener('hashchange',route);
+
+(async()=>{
+ try{
+  S.g=await getJSON('data/guide.json','Loading the guide');
+  const [src,search]=await Promise.all([getJSON('data/sources.json'),getJSON('data/search.json')]);
+  S.src=src;S.search=search;
+ }catch(err){M().innerHTML='<h1>The guide could not load</h1><p>Reload the page to try again.</p>';return}
+ S.g.pages.forEach(p=>S.pg[p.id]=p);
+ S.src.entries.forEach(e=>{S.ent[e.id]=e;e.rl.forEach(r=>{(S.rev[r]=S.rev[r]||[]).push(e.id)})});
+ S.order=S.g.pages.map(p=>p.id);
+ const find=re=>{const p=S.g.pages.find(p=>re.test(p.t));return p?p.id:null};
+ S.special={quick:find(/quick reference/i),cal:find(/tax calendar/i),news:find(/what's new/i),index:find(/topic index/i)};
+ S.stateCh={};Object.entries(STATES).forEach(([k,v])=>{S.stateCh[k]=find(new RegExp('^Chapter \\d+\\. '+v))});
+ const nav=[[S.special.quick,'Quick sheet'],[S.special.cal,'Calendar'],[S.special.news,"What's new"],[S.special.index,'Topic index'],['source-library','Sources'],['search','Search']].filter(x=>x[0]).map(x=>`<a href="#${esc(x[0])}">${esc(x[1])}</a>`).join('');
+ $('#tnav').innerHTML=nav;$('#subnav').innerHTML=nav;
+ // A plain open or a reload lands on the home page; a link to a section opens that section.
+ try{const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ buildTree();route();
+})();
+}
+</script>
+</body>
+</html>
